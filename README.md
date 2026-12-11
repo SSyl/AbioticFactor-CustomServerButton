@@ -52,12 +52,13 @@ RGB values are 0-255. Default is bright green.
 
 ## Technical Notes
 
-- Uses `RegisterLoadMapPostHook` to detect main menu load
-- Button is created via `StaticConstructObject` and added to the canvas
-- Includes retry mechanism for button text initialization
+- Hooks `W_MainMenu_Play_C:Construct` and adds the button after the page finishes constructing
+- Anchors to the Server Browser button and places the button in the blank row between it and Back
+- Button is created with `UWidgetBlueprintLibrary::Create` from `W_MainMenuButton_C`, falling back to `StaticConstructObject`
+- Falls back to widget lookups by name if the menu layout changes
 - Hooks button click events to execute the connection command
 
 ## Requirements
 
 - UE4SS 3.x
-- Abiotic Factor version 1.1+
+- Abiotic Factor version 1.5+
